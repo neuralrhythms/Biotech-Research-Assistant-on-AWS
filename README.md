@@ -124,6 +124,43 @@ Researcher Query
 ---
 
 
+## Phased Implementation
+
+| Phase | Scope | Status |
+|---|---|---|
+| **Phase 1** | Enterprise core — RAG pipeline, all agents, MCP servers, Streamlit demo | ✅ Complete |
+| **Phase 2** | Access and API layer — API Gateway, Cognito, authenticated REST API | 🔜 Planned |
+| **Phase 3** | Production UI — React SPA on CloudFront + S3 | 🔜 Planned |
+| **Phase 4** | Governance — Bedrock Guardrails, KMS, CloudTrail, X-Ray, CloudWatch | 🔜 Planned |
+
+---
+
+## Deploying Phase 1
+
+**Prerequisites:** AWS account with Bedrock access for `amazon.nova-pro-v1:0` and `amazon.nova-2-lite-v1:0`, Python 3.11+, AWS CDK v2, Docker.
+
+```bash
+# 1. Bootstrap CDK (once per account/region)
+cdk bootstrap aws://<ACCOUNT_ID>/us-east-1
+
+# 2. Deploy all Phase 1 stacks
+cdk deploy "BiomedPhase1/*" --require-approval never
+
+# 3. Create AOSS indices (run after VectorStoreStack completes)
+python scripts/create_aoss_indices.py
+
+# 4. Seed the LiteLLM secret
+aws secretsmanager put-secret-value   --secret-id biomedical/litellm/api-keys   --secret-string "your-master-key"
+
+# 5. Validate the pipeline
+export AWS_ACCOUNT_ID=<your-account-id>
+python scripts/phase1_evidence.py "What are the gene therapy approaches for cancer treatment?"
+```
+
+> For the full deployment checklist, known issues log, re-deployment guide, and Phase 1 checkpoint validation steps — see the **[Runbook](docs/runbook.md)**.
+
+---
+
 ## Contributing
 
 This project follows a **design-first development approach**. All architectural decisions are documented in [`docs/architecture.md`](docs/architecture.md) with ADRs before implementation begins.
