@@ -260,10 +260,10 @@ mindmap
       ChEMBL (EBI)
       Tavily (web search)
     Data Ingestion
-      Amazon S3 (curated data zone)
-      Step Functions (5-state express workflow)
-      pdfplumber (Phase 1) → BDA (production)
-      DynamoDB (document metadata)
+      Amazon S3 curated data zone
+      Step Functions 5-state express workflow
+      pdfplumber for MVP - BDA for production
+      DynamoDB document metadata
     Governance
       RBAC access_tier filter (retrieval layer)
       AWS CloudTrail + CloudWatch
