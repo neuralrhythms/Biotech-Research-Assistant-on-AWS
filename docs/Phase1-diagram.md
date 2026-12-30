@@ -275,3 +275,42 @@ mindmap
       Lambda (MCP servers · ingestion)
       ECR
 ```
+
+---
+
+## 6. AWS Console Evidence — Phase 1 Deployment
+
+### Step Functions Ingestion Pipeline — Execution Graph
+
+The diagram below shows the AWS Step Functions visual workflow for the 5-state ingestion pipeline. All states completed successfully (green checkmarks). Each `Catch #1` branch routes any state failure to the `IngestionFailed` terminal state, ensuring the pipeline fails cleanly with a structured error.
+
+> **Source:** AWS Step Functions Console → State machine → Executions → Graph inspector
+
+![Step Functions Ingestion Pipeline Execution Graph](visuals/stepfunctions_graph.svg)
+
+| State | Lambda Handler | Responsibility |
+|---|---|---|
+| ValidateClassify | `validate_classify.py` | Read `access_tier` from S3 metadata, classify corpus |
+| ExtractChunk | `extract_chunk.py` | Extract text (pdfplumber), split into 1500-char chunks |
+| Embed | `embed.py` | Generate 1024-dim vectors (Titan Embed Text v2) |
+| IndexOpenSearch | `index_opensearch.py` | Bulk index chunks into AOSS with RBAC metadata |
+| WriteMetadata | `write_metadata.py` | Persist ingestion record to DynamoDB |
+
+---
+
+### Phase 1 CloudFormation Stacks — All Deployed
+
+The screenshot below shows all 8 Phase 1 CloudFormation stacks with `CREATE_COMPLETE` status (IngestionStack shows `UPDATE_COMPLETE` after the log-level fix). Each stack description maps directly to its architectural layer.
+
+> **Source:** AWS CloudFormation Console → Stacks → Filter: Active
+
+| Stack | Status | Layer |
+|---|---|---|
+| BiomedKnowledgeBaseStack | CREATE_COMPLETE | Bedrock Knowledge Bases — 4 corpora backed by OpenSearch Serverless |
+| BiomedVectorStoreStack | CREATE_COMPLETE | OpenSearch Serverless collection and k-NN indices (4 corpora) |
+| BiomedMcpStack | CREATE_COMPLETE | MCP Lambda functions — PubMed, arXiv, ClinicalTrials.gov, ChEMBL, Tavily |
+| BiomedGatewayStack | CREATE_COMPLETE | LiteLLM model gateway — ECR, ECS Fargate, internal ALB |
+| BiomedIngestionStack | UPDATE_COMPLETE | Data ingestion pipeline — S3, EventBridge, Step Functions, Lambda, DynamoDB |
+| BiomedAccessPolicyStack | CREATE_COMPLETE | DynamoDB RBAC access policy table |
+| BiomedNetworkStack | CREATE_COMPLETE | Shared VPC, subnets, and security groups |
+| CDKToolkit | CREATE_COMPLETE | CDK bootstrap stack |

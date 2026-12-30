@@ -363,7 +363,7 @@ class IngestionStack(cdk.Stack):
                     retention=cdk.aws_logs.RetentionDays.ONE_MONTH,
                     removal_policy=cdk.RemovalPolicy.DESTROY,
                 ),
-                level=sfn.LogLevel.ERROR,
+                level=sfn.LogLevel.ALL,
                 include_execution_data=False,
             ),
         )
