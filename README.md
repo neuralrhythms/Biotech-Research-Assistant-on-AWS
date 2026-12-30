@@ -48,6 +48,18 @@ Researcher Query
 
 ---
 
+### RAG + Agentic AI Pipeline
+
+![Biomedical RAG Pipeline](docs/visuals/Biomedical_RAG.png)
+
+---
+
+### LiteLLM Model Gateway
+
+![LiteLLM Gateway Architecture](docs/visuals/LiteLLM_Gtw.png)
+
+---
+
 ## Key Capabilities
 
 | Capability | Description |
