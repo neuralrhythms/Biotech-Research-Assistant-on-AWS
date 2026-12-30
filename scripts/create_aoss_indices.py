@@ -1,3 +1,4 @@
+import os
 """
 Post-deploy script: creates k-NN indices in the OpenSearch Serverless collection.
 
@@ -19,7 +20,7 @@ from opensearchpy import OpenSearch, RequestsHttpConnection, AWSV4SignerAuth
 
 REGION = "us-east-1"
 COLLECTION_NAME = "biomed-vectors"
-ADMIN_ROLE_ARN = "arn:aws:iam::223189013251:role/biomed-aoss-admin"
+ADMIN_ROLE_ARN = f"arn:aws:iam::{os.environ.get('AWS_ACCOUNT_ID', '')}:role/biomed-aoss-admin"
 INDICES = ["pubmed_literature", "clinical_trials", "regulatory_docs", "internal_knowledge"]
 EMBEDDING_DIMENSION = 1024
 

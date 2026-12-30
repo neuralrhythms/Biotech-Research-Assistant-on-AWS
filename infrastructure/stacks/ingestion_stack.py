@@ -142,7 +142,7 @@ class IngestionStack(cdk.Stack):
                     "OpenSearchEndpoint",
                     type="String",
                     description="Amazon OpenSearch Serverless collection endpoint URL",
-                    default="https://855b71fxnc4115s4flgd.us-east-1.aoss.amazonaws.com",
+                    default=""  # Set at deploy time from VectorStoreStack output,
                 ).value_as_string,
             },
         )

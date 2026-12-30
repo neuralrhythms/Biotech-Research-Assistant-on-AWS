@@ -12,6 +12,7 @@ Run from the project root with the venv active.
 """
 
 import json
+import os
 import sys
 
 import boto3
@@ -21,8 +22,8 @@ REGION = "us-east-1"
 DEFAULT_QUESTION = "What are the gene therapy approaches for cancer treatment?"
 DOC_ID = "test-doc-001"
 
-ACCOUNT = "223189013251"
-AOSS_ADMIN_ROLE = f"arn:aws:iam::{ACCOUNT}:role/biomed-aoss-admin"
+ACCOUNT = os.environ.get("AWS_ACCOUNT_ID", "")
+AOSS_ADMIN_ROLE = f"arn:aws:iam::{ACCOUNT}:role/biomed-aoss-admin"  # ACCOUNT from env
 
 results: list[tuple[str, bool, str]] = []
 

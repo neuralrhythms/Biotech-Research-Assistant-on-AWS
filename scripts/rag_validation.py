@@ -1,3 +1,4 @@
+import os
 """
 Phase 1 programmatic RAG validation.
 
@@ -21,9 +22,10 @@ REGION = "us-east-1"
 QUERY = "What are the gene therapy approaches for cancer treatment?"
 
 # Fresh-deployment values (refresh after any redeploy — see runbook)
-AOSS_ENDPOINT = "855b71fxnc4115s4flgd.us-east-1.aoss.amazonaws.com"
-INTERNAL_KB_ID = "1VQWJBCSOG"
-AOSS_ADMIN_ROLE = "arn:aws:iam::223189013251:role/biomed-aoss-admin"
+# Resolved from CloudFormation at runtime — no hardcoded value needed
+AOSS_ENDPOINT = ""  # set via env var OPENSEARCH_ENDPOINT or resolved from stack outputs
+INTERNAL_KB_ID = os.environ.get("INTERNAL_KB_ID", "")  # set in .env after deploy
+AOSS_ADMIN_ROLE = f"arn:aws:iam::{os.environ.get('AWS_ACCOUNT_ID', '')}:role/biomed-aoss-admin"
 
 bedrock = boto3.client("bedrock-runtime", region_name=REGION)
 agent_runtime = boto3.client("bedrock-agent-runtime", region_name=REGION)

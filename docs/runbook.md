@@ -395,7 +395,7 @@ Identify the failing step, fix the issue in the relevant task, re-deploy, and re
 **Error:** `POST https://placeholder.us-east-1.aoss.amazonaws.com 403`  
 **Root cause:** CDK `CfnParameter` with a `default` value only applies at first deploy. Subsequent updates do not override already-deployed Lambda environment variables.  
 **Fix applied:**  
-- CDK `default` updated to real endpoint: `https://379omzyexy934uhaxowh.us-east-1.aoss.amazonaws.com`  
+- CDK `default` updated to real endpoint: `https://<COLLECTION_ID>.us-east-1.aoss.amazonaws.com`  
 - For fresh deployments the correct endpoint will be set automatically  
 - If updating an existing stack: `aws lambda update-function-configuration --function-name <FN> --environment "Variables={OPENSEARCH_ENDPOINT=<REAL_ENDPOINT>,...}"`
 
@@ -446,7 +446,7 @@ aws stepfunctions start-execution \
 ## Phase 1 Verification — Core RAG Pipeline Evidence
 
 **Date:** December 2026  
-**Deployment:** us-east-1 | AOSS Collection: `855b71fxnc4115s4flgd`  
+**Deployment:** us-east-1 | AOSS Collection: `<COLLECTION_ID>`  
 **Script:** `scripts/phase1_evidence.py`
 
 ---
@@ -507,7 +507,7 @@ Answer excerpt:
 ```
 ================================================================
  BIOMEDICAL RESEARCH ASSISTANT — PHASE 1 CORE RAG EVIDENCE
- Deployment: us-east-1 | collection: 855b71fxnc4115s4flgd
+ Deployment: us-east-1 | collection: <COLLECTION_ID>
 ================================================================
 
 Stage 1 — Ingestion state (DynamoDB + AOSS)
@@ -545,7 +545,7 @@ Stage 4 — Cited generation (Nova Pro)
 ```
 ================================================================
  BIOMEDICAL RESEARCH ASSISTANT — PHASE 1 CORE RAG EVIDENCE
- Deployment: us-east-1 | collection: 855b71fxnc4115s4flgd
+ Deployment: us-east-1 | collection: <COLLECTION_ID>
 ================================================================
 
 Stage 1 — Ingestion state (DynamoDB + AOSS)
