@@ -1,0 +1,23 @@
+# Biomedical Research Assistant — Python dependencies
+# Install into the project virtual environment:
+#   .venv/bin/pip install -r requirements.txt
+
+# AWS CDK core library and constructs framework
+aws-cdk-lib>=2.100.0
+constructs>=10.0.0,<11.0.0
+
+# Agent runtime dependencies
+boto3>=1.44.0
+strands-agents>=1.69.0
+bedrock-agentcore>=1.30.0
+litellm>=1.113.0
+
+# Strands Agents SDK and AgentCore runtime
+strands-agents>=0.1.0
+bedrock-agentcore>=0.1.0
+
+# MCP client support for ChEMBL and other tool servers
+mcp>=1.0.0
+
+# Phase 1 demo UI (throwaway — replaced by React SPA in Phase 3)
+streamlit>=1.35.0

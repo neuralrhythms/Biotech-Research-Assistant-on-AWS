@@ -1,0 +1,57 @@
+# LiteLLM model gateway configuration for the Biomedical Research Assistant.
+#
+# This file is mounted into the LiteLLM Fargate container at runtime.
+# It defines model aliases used by all sub-agents, per-model rate limits,
+# and OpenTelemetry / AWS X-Ray tracing integration.
+#
+# Model alias → Bedrock model mapping:
+#   orchestrator    → amazon.nova-pro-v1:0   (high-capability reasoning)
+#   ner-extraction  → amazon.nova-2-lite-v1:0 (structured extraction)
+#   lightweight     → amazon.nova-2-lite-v1:0 (general sub-agent tasks)
+#
+# Design ref: Model Gateway — LiteLLM section in design.md
+
+model_list:
+  - model_name: orchestrator
+    litellm_params:
+      model: bedrock/amazon.nova-pro-v1:0
+      # AWS credentials are sourced from the ECS task IAM role — no keys needed.
+
+  - model_name: ner-extraction
+    litellm_params:
+      model: bedrock/amazon.nova-2-lite-v1:0
+
+  - model_name: lightweight
+    litellm_params:
+      model: bedrock/amazon.nova-2-lite-v1:0
+
+litellm_settings:
+  # Suppress verbose request/response logging; CloudWatch captures structured logs.
+  set_verbose: false
+  # Disable LiteLLM telemetry — all observability goes through X-Ray / CloudWatch.
+  telemetry: false
+  # Drop token usage details into every response for cost attribution.
+  success_callback: []
+  failure_callback: []
+
+general_settings:
+  # Per-model rate limit policy (enforced by LiteLLM's built-in rate limiter).
+  #   rpm — requests per minute
+  #   tpm — tokens per minute
+  rate_limit_policy:
+    orchestrator:
+      rpm: 60
+      tpm: 100000
+    ner-extraction:
+      rpm: 120
+      tpm: 200000
+    lightweight:
+      rpm: 120
+      tpm: 200000
+
+  # OpenTelemetry integration — LiteLLM exports spans to the X-Ray OTel receiver
+  # running as a sidecar (aws-otel-collector). The OTLP endpoint and service name
+  # are injected via environment variables at ECS task launch; defaults below are
+  # overridden by ECS task environment.
+  otel_exporter_otlp_endpoint: "${OTEL_EXPORTER_OTLP_ENDPOINT}"  # e.g. http://localhost:4317
+  otel_service_name: "biomedical-litellm-gateway"
