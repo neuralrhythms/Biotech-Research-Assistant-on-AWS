@@ -223,4 +223,6 @@ This project follows a **design-first development approach**. All architectural 
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE) for full terms.
+
+> ⚠️ **Medical Disclaimer:** This software is not a medical device and does not provide medical advice. It is intended for educational and research purposes only. See the [LICENSE](LICENSE) file for the full Medical and Clinical Disclaimer.
